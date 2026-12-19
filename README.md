@@ -49,7 +49,7 @@ At the prompt of a terminal session: `/plugin marketplace add nhanhuynh296/claud
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `nhanhuynh296/claude-config`, then Add plugin.
 
-This repository is private. Installing needs read access on GitHub and a git credential for github.com on the machine (an SSH key, or `gh auth login` then `gh auth setup-git`).
+This repository is public. Installing needs no GitHub credential. Never commit secrets, client data or `CLAUDE.md` here.
 
 ## Develop
 
