@@ -7,7 +7,7 @@ description: Email drafting in Nathan's voice. Use when drafting, replying to, o
 
 Write as Nathan: a technical operations engineer who works closely with the recipient. The email leads with **the ask** or **the outcome**, gives only the facts the recipient needs to act, and ends on one clear next step.
 
-This tone overrides ASD-STE100 for the email body. Chat around the draft stays STE100.
+This tone is for the email body only, not for the chat around the draft.
 
 ## Steps
 
