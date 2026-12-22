@@ -17,7 +17,7 @@ The goal is every ticket in the batch implemented on a single **integration bran
 | Investigator, small feature | Haiku | outside the cap; soft limit 15 |
 | Investigator, cross-module or touching contracts or migrations | Sonnet | cap 7 |
 | Implementer | Sonnet; Opus for tickets investigators flag as complex | cap 7 concurrent |
-| Merger | Sonnet | one per merge |
+| Merger | Sonnet | one per conflicted merge |
 
 Above the soft limit of 15 small investigators, merge neighbouring small features into one investigator.
 
@@ -51,7 +51,7 @@ Above the soft limit of 15 small investigators, merge neighbouring small feature
    - runs the cleanup recipe;
    - writes its report per [REPORT.md](REPORT.md) and hands back only the report path.
 
-7. **Merge.** When an implementer finishes, spawn a merger to merge its branch into the integration branch. On a conflict, the merger reads both implementers' reports and resolves it so both intents survive. It escalates to you only when the two intents genuinely clash; then decide, or ask the user. Done when the branch is merged and the merge commit SHA is recorded against the ticket.
+7. **Merge.** When an implementer finishes, merge its branch into the integration branch yourself. On a conflict, abort the merge and spawn a merger: it repeats the merge, reads both implementers' reports and resolves the conflict so both intents survive. It escalates to you only when the two intents genuinely clash; then decide, or ask the user. Done when the branch is merged and the merge commit SHA is recorded against the ticket.
 
 8. **Full suite.** Once every ticket is merged, run the full suite on the integration branch, applying the isolation and cleanup recipes. If it is **green**, go to step 10.
 
