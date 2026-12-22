@@ -7,7 +7,7 @@ Personal Claude Code setup: a plugin marketplace (`claude-config`) with a UI mod
 | Path | What |
 |---|---|
 | `mods/usage-row` | Plugin `usage-row`: usage row above the prompt |
-| `mods/nathan` | Plugin `nathan`: personal skills (`nathan:timesheet`, `nathan:write-to-client`, `nathan:backlog-grooming`, `nathan:implement-parallel`) |
+| `mods/nathan` | Plugin `nathan`: personal skills (`nathan:timesheet`, `nathan:write-to-client`, `nathan:backlog-grooming`, `nathan:implement-parallel`, `nathan:swarm`) |
 | `dotfiles/` | A copy of `settings.json`. `CLAUDE.md` is not stored here (public repo) |
 | `scripts/` | `install.sh` and `sync-settings.sh` for the dotfiles |
 
