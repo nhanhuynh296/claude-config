@@ -46,7 +46,7 @@ Above the soft limit of 15 small investigators, merge neighbouring small feature
 6. **Implement.** Run wave 1, then each later wave once its blockers have merged; within a wave, keep up to 7 implementers running and start the next queued ticket as one finishes. Each implementer runs in the background in its own worktree on its own branch. Brief each with: the ticket link, its investigator notes, its conflict warnings, `docs/agents/testing.md`, the notes dir. Each implementer:
    - confirms its worktree is based on the integration branch, and resets onto it if not;
    - applies the isolation recipe from `docs/agents/testing.md`;
-   - calls the Skill tool with `tdd` to build the ticket, running only the tests it creates, plus typechecking;
+   - calls the Skill tool with `mattpocock-skills:tdd` to build the ticket, running only the tests it creates, plus typechecking;
    - merges the integration branch tip into its own branch;
    - runs the cleanup recipe;
    - writes its report per [REPORT.md](REPORT.md) and hands back only the report path.
@@ -62,6 +62,6 @@ Above the soft limit of 15 small investigators, merge neighbouring small feature
 
    Resume that ticket's implementer with SendMessage, passing the failure output; route the fix back through step 7. Re-run the full suite once per fix batch. After 2 fix rounds on one ticket, stop and report to the user: ticket, failure output, what each round tried.
 
-10. **Review.** Call the Skill tool with `code-review` on the integration branch. Attribute each finding to a ticket (same order as step 9) and resume that implementer to fix it, through step 7. Re-run step 8 after the fixes.
+10. **Review.** Call the Skill tool with `mattpocock-skills:code-review` on the integration branch. Attribute each finding to a ticket (same order as step 9) and resume that implementer to fix it, through step 7. Re-run step 8 after the fixes.
 
 11. **Ship.** Open one PR from the integration branch, ready for review, marked as closing every ticket in the batch. Release the claims on any ticket dropped or escalated. Remove every worktree. Report: PR link, tickets closed, tickets escalated.
