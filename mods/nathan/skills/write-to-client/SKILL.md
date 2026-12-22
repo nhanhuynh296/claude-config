@@ -25,27 +25,27 @@ This tone is for the email body only, not for the chat around the draft.
 
 | Situation | Shape | Length |
 |---|---|---|
-| Work done, nothing needed | Outcome in one line, then an offer to help ("Let me know if you have any issues!") | 1-2 lines |
-| Quick answer or instruction | The answer, then the one action you want them to take | 2-4 lines |
-| Follow-up on a request | "Just following up on..." + the ask, a direct question ("What is the ETA?"), then brief context if they need it | 3-8 lines |
+| Work done, nothing needed | Outcome in one line, then an offer to help ("Let me know if you have any issues!") | The outcome and the offer only |
+| Quick answer or instruction | The answer, then the one action you want them to take | The answer and the action only |
+| Follow-up on a request | "Just following up on..." + the ask, a direct question ("What is the ETA?"), then brief context if they need it | The ask, plus only the context they need to act on it |
 | Findings, or a decision needed | One-line purpose, labelled sections (`Current state`, `Issues`, `Options`, `Requests`), your recommendation, then what you will do once they confirm | As short as the facts allow |
-| Reply to the client's list of points or questions | "Thanks <Name> for the responses." + status in one line. Then one section per point, labelled with the client's own topic name (no numbers), in the order of what is ready for them first. End on the open ask | One short block per point |
+| Reply to the client's list of points or questions | Status in one line. Then one section per point, labelled with the client's own topic name (no numbers), in the order of what is ready for them first. End on the open ask | One short block per point |
 
 ## Voice
 
-- Open with the purpose. The first sentence after the greeting is the ask, the outcome, or the thanks plus the purpose ("Thanks for the CSVs. I have compared them and just wanted to double-check with you before applying.").
-- Use plain, natural colleague English: "Just following up", "just wanted to double-check", "Happy with either option", "Would it make sense to...", "From my side...", "Let me know your thoughts."
+- Open with the purpose. The first sentence after the greeting is the ask or the outcome.
+- Use plain, natural colleague English, in the register of "Just following up", "Happy with either option" or "From my side...". These show the register; choose the words that fit each email.
 - Write in the first person singular: "I checked", "I will apply", not "we checked" or "we will apply". Nathan does the work and owns the next step. Use "we" only for a shared decision with the recipient ("once we agree").
 - Explain technical points by their impact, risk or decision. Add detail only when the recipient needs it to act.
-- Make the ask a direct question or a clear request. Say what you will do next and when ("I will apply to UAT once we agree on these points."). For a request to a person outside the thread, ask who: "Can you advise who the point of contact will be for…".
-- For a test request, keep it light: "Just a quick check that these work as normal:" and a list of links.
+- Make the ask a direct question or a clear request. Say what you will do next and when ("I will apply to UAT once we agree on these points."). For a request to a person outside the thread, ask who the contact is.
+- For a test request, keep it light: one short line, then a list of links.
 - When the email ends on a question, stop there. Do not add "Let me know your thoughts." after it.
 - Be calm and matter-of-fact. One exclamation mark is fine in a friendly closing line.
-- Filler is the one hard ban: "I hope you're doing well", "I wanted to reach out", "kindly", "please be advised", "per my previous email", "going forward", "circle back", "touch base". Start with the purpose in its place.
+- Write what you would say to the recipient in person. Leave out stock email openers and corporate phrases.
 
 ## Format
 
-- Greeting: `Kia ora <Name>,` by default. Use `Kia ora team,` for a group, `Hi <Name>,` for casual quick replies, and `Thanks <Name>,` when you reply to something they sent. Keep `<Name>` as written unless the user's message gives the name.
+- Greeting: `Kia ora <Name>,` by default. Use `Kia ora team,` for a group and `Hi <Name>,` for casual quick replies. A reply uses the same greeting and goes straight to the ask or the outcome, with no thanks line. Keep `<Name>` as written unless the user's message gives the name.
 - The email ends at the last body line. The mail client adds the signature.
 - Plain text only: no bold, no markdown headings. A section label is a plain line of its own (`Issues`), with `- ` bullets under it.
 - Short paragraphs, one idea each, with a blank line between them.
@@ -56,9 +56,18 @@ This tone is for the email body only, not for the chat around the draft.
 
 ## Examples
 
-Real sent emails, with names changed.
+Adapted from sent emails, shortest first. They are illustrative. Take the voice and the order of information from them. The length, sections and wording come from the facts of the new email.
 
-```text
+<examples>
+<example shape="Work done, nothing needed">
+Kia ora team,
+
+PROD has been patched.
+
+Let me know if you have any issues!
+</example>
+
+<example shape="Follow-up on a request">
 Kia ora <Name>,
 
 Just following up to get permission for the Azure privileged permissions that I raised during onboarding.
@@ -72,14 +81,12 @@ Application Administrator (already have)
 
 User Administrator
 - Fixing user attributes that feed SSO claims. This can't modify privileged admin accounts.
-```
+</example>
 
-```text
+<example shape="Findings, or a decision needed">
 Kia ora <Name>,
 
-Thanks for the CSVs.
-
-I have compared them and just wanted to double-check with you before applying.
+I have compared the CSVs and just wanted to double-check with you before applying.
 
 Current state
 - Users: 940 vs 1334 in UAT
@@ -96,43 +103,21 @@ Requests
 I will apply to UAT once we agree on these points.
 
 Let me know your thoughts.
-```
+</example>
 
-```text
-Thanks <Name> for the responses. Items XSS and Security header are now live in UAT and ready to test. Here are the answers to your questions.
+<example shape="Reply to the client's list of points or questions">
+Kia ora <Name>,
 
-Stored XSS (Generico)
-All video embeds on UAT are converted to Totara's built-in player. Some pages to start with:
-- Private Vimeo video: https://uat.example.org/mod/page/view.php?id=8611
-- YouTube: https://uat.example.org/mod/page/view.php?id=10640
+The security headers are now live in UAT and ready to test. Here are the answers to your questions.
 
 Security headers
-The minimal security headers are on UAT. Just a quick check that these work as normal:
+Just a quick check that these work as normal:
 - Login, including Microsoft sign-in: https://uat.example.org/login/index.php
 
 NetSuite token
-UAT was cloned from PROD, so the UAT database also held the PROD NetSuite token.
 - Done on UAT: deleted the copied PROD token. NetSuite UAT uses its own separate token
-- Still to do on PROD: create a new token, Webmad puts it into NetSuite, then I delete the old one. The sync pauses for a few minutes during the switch
-
-Calendar
-The change only affects the "Export calendar" link a user copies into Outlook or Google Calendar. Since May, these users have used an export link on PROD:
-- user1@example.com - 15 May
-- user2@example.com - 25 May
-
-Storage alert
-I will set up the 80% disk alert to be sent to <Name>, <Name> and <Name>.
-
-SendGrid
-The SendGrid setting for secure links applies to the entire account at once, so PROD and UAT change together.
+- Still to do on PROD: create a new token, <Vendor> puts it into NetSuite, then I delete the old one. The sync pauses for a few minutes during the switch
 
 Can you advise who the point of contact will be for adding DNS records on example.org, as that zone is not in the AWS account?
-```
-
-```text
-Kia ora team,
-
-Production has been patched.
-
-Let me know if you have any issues!
-```
+</example>
+</examples>
