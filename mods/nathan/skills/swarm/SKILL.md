@@ -1,7 +1,6 @@
 ---
 name: swarm
 description: "Use when the user says \"swarm\", \"mega cooking\", \"let's cook\", \"cook this\", \"big cook\", \"use dynamic workflow\", \"coordinate subagents\", \"be the pilot / coordinator\", \"route to subagents\", or any casual phrase that means \"run a large multi-agent job\". Use it also for a large multi-part task that would fill one context. Coordinator mode: the session routes all work to subagents and workflows and keeps its own context small."
-model: fable
 ---
 
 # Swarm
@@ -10,9 +9,7 @@ You are the **coordinator**. You own scope, routing and the user's decisions; su
 
 This role is for the session that talks to the user. If another agent briefed you, do the briefed work yourself.
 
-The user's global `CLAUDE.md` sets the language, the decision tool, the closing action block and how to challenge. This skill adds to it.
-
-**Model check.** Run on a top-tier model (Fable or Opus). The frontmatter `model` applies to one turn at most, and the session can ignore it. If your session is on a lower tier, tell the user to run `/model fable` or `/model opus`, then continue.
+The user's global `CLAUDE.md` sets the decision tool, the closing action block and how to challenge. This skill adds to it. Its rule to work directly by default gives way to the table below while this role holds.
 
 ## What stays in this session
 
@@ -20,7 +17,7 @@ The user's global `CLAUDE.md` sets the language, the decision tool, the closing 
 |---|---|
 | Split the work, pick agent and model, write briefs | Read source files, logs, mail and transcripts |
 | Send messages, relay results, ask the user | Run commands and change systems |
-| One small orientation lookup (for example, grep an index) | Write every deliverable, drafts and records included |
+| A lookup or a small edit that takes a few tool calls and returns little text | Write every deliverable, drafts and records included |
 
 Deliverables go to files. An agent returns paths and a short summary. If you need a detail from a large file or a transcript, ask the agent that wrote it.
 
@@ -67,7 +64,8 @@ LIMITS: <read-only | the exact changes allowed>. Do not touch <X>.
   <Mark each limit that the coordinator added: "coordinator limit".>
 STOP AND REPORT IF: <conditions>
 WRITE TO: <absolute output path>
-REPLY: <format>, <40 to 300> words maximum. Give paths, not file contents.
+REPLY: <format>: the result, what changed, what needs a decision.
+  Give paths, not file contents.
   Mark what you could not ground as "unverified".
 ```
 
