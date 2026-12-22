@@ -41,7 +41,7 @@ Estimate the hours a **senior LAMP engineer** needs without AI to produce what t
 
 Use only the items that apply. Each item: low, high, one-line assumption.
 
-**Total** = sum of most-likely values. Most-likely is the low value, unless a named risk in the assumption moves it up. Midpoints are too high.
+**Total** = sum of most-likely values. Most-likely is the low value, unless a named risk in the assumption moves it up. Midpoints are too high. Calculate the total and the rounded values in section 3 with one `python3 -c` command.
 
 **Band check.** A plan-only ticket (no code written, nothing applied) is 1 h or less. A ticket taken through PROD is 1–2.5 h. A total above its band needs a cause the client would accept (more environments, more deliverables, a real unknown); if there is none, cut the items back to the direct path.
 
@@ -62,6 +62,6 @@ Then the itemised estimate as a table (item, low, high, assumption), with the "n
 
 Then the billing line: engineer estimate rounded **up** to the next 15 min. Show the other two metrics rounded up to 15 min beside it so the user can pick a different basis.
 
-Under the billing line, write one bullet per **deliverable**: a separate outcome the client would recognise and could have requested on its own (a fix, a feature, a plan, a report). Investigation, backups, verification and the client reply belong inside the deliverable they served. A single-ticket fix is one deliverable, so it gets one bullet, written as one sentence of the form *outcome + cause or scope*. Example: "Restored LMS login for a staff member (and two others with the same fault) after a name change broke their Microsoft sign-in link." Write each bullet in client-facing language: outcomes, not tool names. Maximum 4 bullets.
+Under the billing line, write one bullet per **deliverable**: a separate outcome the client would recognise and could have requested on its own (a fix, a feature, a plan, a report). Investigation, backups, verification and the client reply belong inside the deliverable they served. A single-ticket fix is one deliverable, so it gets one bullet, written as one sentence of the form *outcome + cause or scope*. Two illustrative bullets, a fix and a plan: "Restored LMS login for a staff member (and two others with the same fault) after a name change broke their Microsoft sign-in link." "Planned the course archive for UAT, with the list of courses to confirm." Write each bullet in client-facing language: outcomes, not tool names. Maximum 4 bullets.
 
 A user override (basis, scope, rounding, bullet count, format) wins for that invocation.
