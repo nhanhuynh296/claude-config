@@ -14,10 +14,10 @@ The goal is every ticket in the batch implemented on a single **integration bran
 | Role | Model | Count |
 | --- | --- | --- |
 | Orchestrator | Opus | 1 |
-| Investigator, small feature | Haiku 5.5 | outside the cap; soft limit 15 |
-| Investigator, cross-module or touching contracts or migrations | Sonnet 5.5 | cap 7 |
-| Implementer | Sonnet 5.5; Opus for tickets investigators flag as complex | cap 7 concurrent |
-| Merger | Sonnet 5.5 | one per merge |
+| Investigator, small feature | Haiku | outside the cap; soft limit 15 |
+| Investigator, cross-module or touching contracts or migrations | Sonnet | cap 7 |
+| Implementer | Sonnet; Opus for tickets investigators flag as complex | cap 7 concurrent |
+| Merger | Sonnet | one per merge |
 
 Above the soft limit of 15 small investigators, merge neighbouring small features into one investigator.
 
