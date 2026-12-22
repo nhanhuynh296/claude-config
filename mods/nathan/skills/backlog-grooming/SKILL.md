@@ -21,10 +21,9 @@ The goal: every open issue is valid, unique, correctly labelled, and under the r
 2. **Ask.** Show the counts. If fewer than ~15 issues are open, say the backlog is small and offer `/triage` instead. Ask the user in one round:
    - scope: re-triage open issues / find untracked work / audit closed issues (multi-select);
    - apply mode: propose (default) or apply directly;
-   - model caps (default: Haiku unlimited, Sonnet 50, Opus 20);
    - any rule that conflicts between the docs and what the user says. Settle it before you go on.
 
-3. **Run.** Read [`workflow.js`](workflow.js) in this skill's folder and pass its full text to the Workflow tool as `script` (`scriptPath` accepts only files in the working directory), with `args`:
+3. **Run.** Pass the absolute path of [`workflow.js`](workflow.js) in this skill's folder to the Workflow tool as `scriptPath`, with the `args` below. The tool accepts only a file that the session may read; if it refuses the path, read the file and pass its full text as `script`.
 
    | Key | Value |
    | --- | --- |
@@ -40,4 +39,4 @@ The goal: every open issue is valid, unique, correctly labelled, and under the r
 
 4. **Check.** Re-read the tracker: every `OK` op in the apply log is live (labels, state, parent map). Each `FAIL` or `SKIP` gets a reason. In propose mode, show the change list as a table and apply it after the user's OK, using the workflow's apply stage (re-run with the script path the Workflow tool returned, the same `args` plus `apply: true`, and `resumeFromRunId`; earlier stages replay from cache). If the user amended the list, apply the amended list yourself with the tracker operations.
 
-5. **Report.** A table of changes (issue, change, reason); the sources the workflow could not reach; the user's decisions as numbered questions with reply options. Write the run's plan to `.scratch/grooming-<date>.md` so the next run reads it as a source.
+5. **Report.** A table of changes (issue, change, reason); the sources the workflow could not reach; the user's decisions as numbered questions with reply options, in the report itself and not through AskUserQuestion, because the user may fork the session to answer them. Write the run's plan to `.scratch/grooming-<date>.md` so the next run reads it as a source.
